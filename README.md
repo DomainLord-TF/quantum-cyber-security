@@ -134,7 +134,7 @@ were wider than a phone screen.
 | Contributor | Role |
 |---|---|
 | **Tanner Fortgang** | Maintainer: testing, fixes and publishing |
-| **Muse** | AI agent that built the original app |
+| **Muse** | Contributor |
 
 ## 📄 License
 
