@@ -30,8 +30,6 @@
 
 A quantum-safe cryptography migration planner: inventory your cryptographic assets, see which ones a cryptographically relevant quantum computer puts at risk, and work a phased plan to move them to NIST post-quantum standards — before "harvest now, decrypt later" becomes your problem.
 
-<p align="center"><img src="images/quantum-processor.webp" alt="Quantum processor (artwork)" width="100%"></p>
-
 <img src="docs/divider.svg" width="100%" alt="">
 
 ## 🛡️ What it does
@@ -105,15 +103,11 @@ runs as a hosted Muse Space, where the same records are stored
 server-side instead; the fields, risk scoring, and behaviour are
 identical.)
 
-<p align="center"><img src="images/encrypted-fibers.webp" alt="Encrypted data in motion (artwork)" width="100%"></p>
-
 ## 📚 Reference built in
 
 - NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA), plus FIPS 206 and HQC status
 - A "what breaks / what holds" table for classical algorithms under quantum attack
 - The NSA CNSA 2.0 transition timeline, with key dates out to 2035
-
-<p align="center"><img src="images/entangled-photons.webp" alt="Entangled photons (artwork)" width="100%"></p>
 
 ## 🗺️ Roadmap (planned, not yet built)
 
@@ -134,8 +128,6 @@ were wider than a phone screen.
 - Risk ratings are planning aids based on published algorithm behaviour, not a certification or a penetration test.
 - Today's quantum computers cannot break RSA or ECC; the planner exists because migration takes years and harvested ciphertext keeps.
 - The algorithms lab is educational and simulator-first.
-
-The three wide images in this README are original artwork, not screenshots; the screenshots are in [`docs/screenshots/`](docs/screenshots/).
 
 ## 📄 License
 

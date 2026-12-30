@@ -27,6 +27,5 @@ page falls back to system fonts and everything still works.
 
 ## Artwork
 
-The three WebP illustrations in `client/src/assets/` and the three in
-`images/` are original generated artwork created for this project and are
+The three WebP illustrations in `client/src/assets/` are original generated artwork created for this project and are
 covered by this repository's MIT licence.
