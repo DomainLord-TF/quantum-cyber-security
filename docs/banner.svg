@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-label="Quantum Cyber Security: post-quantum cryptography migration planner">
+  <defs>
+    <linearGradient id="gold" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#fde68a"/><stop offset="0.5" stop-color="#d9a92c"/><stop offset="1" stop-color="#b45309"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#d9a92c" stop-opacity="0.28"/><stop offset="1" stop-color="#060607" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#2e2c28" stroke-width="1" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="260" rx="18" fill="#060607"/>
+  <rect width="1200" height="260" rx="18" fill="url(#grid)"/>
+  <rect width="1200" height="260" rx="18" fill="url(#glow)"/>
+  <rect x="1" y="1" width="1198" height="258" rx="17" fill="none" stroke="#2e2c28" stroke-width="2"/>
+  <rect x="56" y="58" width="6" height="144" rx="3" fill="#dc2626"/>
+  <g transform="translate(980 130)" fill="none" stroke-width="2.5">
+    <circle r="78" stroke="#d9a92c" opacity="0.35"/>
+    <ellipse rx="78" ry="28" stroke="#d9a92c" opacity="0.6"/>
+    <ellipse rx="78" ry="28" stroke="#d9a92c" opacity="0.6" transform="rotate(60)"/>
+    <ellipse rx="78" ry="28" stroke="#d9a92c" opacity="0.6" transform="rotate(-60)"/>
+    <path d="M0 -26 L22 -16 V4 C22 18 12 28 0 34 C-12 28 -22 18 -22 4 V-16 Z" fill="#101012" stroke="url(#gold)"/>
+    <circle r="5" fill="#dc2626" stroke="none" cy="2"/>
+  </g>
+  <text x="86" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="#f5f1e6">Quantum <tspan fill="url(#gold)">Cyber Security</tspan></text>
+  <text x="88" y="156" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#a3a099">Post-quantum cryptography migration planner</text>
+  <text x="88" y="196" font-family="Consolas, Menlo, monospace" font-size="16" fill="#d9a92c" letter-spacing="2">INVENTORY · RISK · ROADMAP · REPORTS</text>
+</svg>
