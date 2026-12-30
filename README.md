@@ -129,7 +129,7 @@ desktop and phone widths. It fixed CSV exports so cells beginning with `=`,
 `+`, `-` or `@` can't run as spreadsheet formulas, and fixed sections that
 were wider than a phone screen.
 
-## ⚖️ Honest limits
+## 🔎 Honest limits
 
 - Risk ratings are planning aids based on published algorithm behaviour, not a certification or a penetration test.
 - Today's quantum computers cannot break RSA or ECC; the planner exists because migration takes years and harvested ciphertext keeps.
