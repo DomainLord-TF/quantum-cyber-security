@@ -129,6 +129,13 @@ were wider than a phone screen.
 - Today's quantum computers cannot break RSA or ECC; the planner exists because migration takes years and harvested ciphertext keeps.
 - The algorithms lab is educational and simulator-first.
 
+## 🤝 Contributors
+
+| Contributor | Role |
+|---|---|
+| **Tanner Fortgang** | Maintainer: testing, fixes and publishing |
+| **Muse** | AI agent that built the original app |
+
 ## 📄 License
 
 MIT. See [LICENSE](LICENSE). Third-party packages and fonts are listed in [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
