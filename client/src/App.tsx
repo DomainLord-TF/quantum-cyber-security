@@ -1442,24 +1442,63 @@ function Gauge({ pct }: { pct: number }) {
 }
 
 function LabVisual({ kind, name }: { kind: LabAlgo["visual"]; name: string }) {
+  const common = "mt-3 h-40 border-y border-[var(--border)] bg-[#0a0a0c]";
   if (kind === "qkd") {
+    const photons: [number, string, string][] = [[92, "+", "v"], [124, "×", "d1"], [156, "+", "h"], [188, "×", "d2"], [220, "+", "v"]];
+    const pol = (x: number, y: number, k: string) =>
+      k === "v" ? `M${x},${y - 6} L${x},${y + 6}` : k === "h" ? `M${x - 6},${y} L${x + 6},${y}` : k === "d1" ? `M${x - 4.5},${y + 4.5} L${x + 4.5},${y - 4.5}` : `M${x - 4.5},${y - 4.5} L${x + 4.5},${y + 4.5}`;
     return (
-      <div className="relative mt-3 h-40 overflow-hidden border-y border-[var(--border)]">
-        <img src={bb84Img} alt="Two entangled photon spheres, gold and crimson, linked across a fibre channel" className="h-full w-full object-cover" />
-        <span className="absolute bottom-2 left-3 rounded bg-black/60 px-2 py-0.5 text-[10px] text-amber-100">Alice · Basis 0 / 1</span>
-        <span className="absolute bottom-2 right-3 rounded bg-black/60 px-2 py-0.5 text-[10px] text-red-200">Bob · Basis 0 / 1</span>
-      </div>
+      <svg viewBox="0 0 320 150" className={common} role="img" aria-label={`BB84 key exchange: Alice sends polarized photons to Bob over a quantum channel for ${name}`}>
+        <g fill="#141416" stroke="#d9a92c" strokeWidth="1.5">
+          <rect x="18" y="44" width="44" height="44" rx="8" />
+          <rect x="258" y="44" width="44" height="44" rx="8" />
+        </g>
+        <text x="40" y="71" fill="#f5f1e6" fontSize="12" textAnchor="middle">A</text>
+        <text x="280" y="71" fill="#f5f1e6" fontSize="12" textAnchor="middle">B</text>
+        <line x1="62" y1="66" x2="258" y2="66" stroke="#3a382f" strokeWidth="1" />
+        <path d="M62,66 L248,66" fill="none" stroke="#8a6d1c" strokeWidth="1" strokeDasharray="2 5" />
+        <path d="M250,62 L258,66 L250,70" fill="none" stroke="#d9a92c" strokeWidth="1.2" />
+        {photons.map(([x, b, k], i) => (
+          <g key={x}>
+            <circle cx={x} cy="66" r="10" fill="#0a0a0c" stroke={i === 2 ? "#d9a92c" : "#8a6d1c"} strokeWidth="1.2" />
+            <path d={pol(x, 66, k)} stroke="#e8cf7a" strokeWidth="1.6" strokeLinecap="round" />
+            <text x={x} y="38" fill="#a3a099" fontSize="10" textAnchor="middle">{b}</text>
+          </g>
+        ))}
+        <text x="156" y="22" fill="#a3a099" fontSize="10" fontStyle="italic" textAnchor="middle">bases</text>
+        <path d="M156,88 L156,100" stroke="#5c564a" strokeDasharray="2 3" />
+        <g fontFamily="monospace" fontSize="11" textAnchor="middle">
+          {["1", "0", "1", "1", "0"].map((bit, i) => <text key={i} x={92 + i * 32} y="116" fill={i === 1 ? "#5c564a" : "#e8cf7a"}>{bit}</text>)}
+        </g>
+        <text x="156" y="132" fill="#a3a099" fontSize="10" fontStyle="italic" textAnchor="middle">sifted key</text>
+        <text x="12" y="142" fill="#a3a099" fontSize="10">Alice · Basis 0 / 1</text>
+        <text x="308" y="142" fill="#a3a099" fontSize="10" textAnchor="end">Bob · Basis 0 / 1</text>
+      </svg>
     );
   }
   if (kind === "mesh") {
+    const nodes: [number, number, boolean][] = [[34, 40, true], [92, 30, false], [124, 80, false], [86, 122, false], [30, 104, true], [62, 74, true]];
+    const edges: [number, number][] = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [5, 0], [5, 1], [5, 3], [5, 4], [2, 5]];
     return (
-      <div className="relative mt-3 h-40 overflow-hidden border-y border-[var(--border)]">
-        <img src={bridgeImg} alt="A landscape of light bridging rusted classical padlocks to golden lattice keys" className="h-full w-full object-cover" />
-        <span className="absolute right-3 top-2 rounded bg-black/60 px-2 py-0.5 text-[10px] text-amber-100">Global minimum</span>
-      </div>
+      <svg viewBox="0 0 320 150" className={common} role="img" aria-label={`Max-Cut graph and cost landscape with the global minimum marked for ${name}`}>
+        {edges.map(([a, b]) => {
+          const cut = nodes[a][2] !== nodes[b][2];
+          return <line key={`${a}-${b}`} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} stroke={cut ? "#d9a92c" : "#3a382f"} strokeWidth={cut ? 1.4 : 1} />;
+        })}
+        <path d="M74,12 C66,46 84,70 76,100 C72,116 70,128 66,142" fill="none" stroke="#f5f1e6" strokeWidth="1.2" strokeDasharray="1 5" strokeLinecap="round" />
+        {nodes.map(([x, y, side], i) => <circle key={i} cx={x} cy={y} r="7" fill={side ? "#d9a92c" : "#141416"} stroke="#d9a92c" strokeWidth="1.5" />)}
+        <text x="14" y="18" fill="#a3a099" fontSize="10" fontStyle="italic">Max-Cut</text>
+        <line x1="168" y1="20" x2="168" y2="136" stroke="#3a382f" />
+        <line x1="168" y1="136" x2="310" y2="136" stroke="#3a382f" />
+        <path d="M172,40 C186,70 196,92 208,88 C220,84 224,60 236,66 C250,74 254,118 266,120 C278,122 284,80 306,48 L306,136 L172,136 Z" fill="rgba(217,169,44,0.10)" />
+        <path d="M172,40 C186,70 196,92 208,88 C220,84 224,60 236,66 C250,74 254,118 266,120 C278,122 284,80 306,48" fill="none" stroke="#d9a92c" strokeWidth="2" />
+        <circle cx="266" cy="120" r="4.5" fill="#d9a92c" /><circle cx="266" cy="120" r="10" fill="none" stroke="#d9a92c" opacity="0.5" />
+        <line x1="266" y1="108" x2="266" y2="30" stroke="#a3a099" strokeDasharray="3 4" />
+        <text x="262" y="24" fill="#e8cf7a" fontSize="10" textAnchor="end">Global minimum</text>
+        <text x="176" y="148" fill="#a3a099" fontSize="10" fontStyle="italic">γ, β</text>
+      </svg>
     );
   }
-  const common = "mt-3 h-40 border-y border-[var(--border)] bg-[#0a0a0c]";
   if (kind === "circuit") {
     return (
       <svg viewBox="0 0 320 150" className={common} role="img" aria-label={`Circuit diagram for ${name}`}>
