@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <b><a href="https://domainlord-tf.github.io/quantum-cyber-security/">Live demo</a></b> ·
   <b><a href="#-screenshots">Screenshots</a></b> ·
   <b><a href="#-run-it">Run it</a></b> ·
   <b><a href="#-where-your-data-lives">Your data</a></b> ·
@@ -23,6 +24,8 @@
 <h3 align="center">Inventory · Assess · Migrate</h3>
 
 <p align="center"><i>Find the cryptography a quantum computer would break, rate the risk, and work a phased plan to NIST post-quantum standards.</i></p>
+
+<p align="center"><b>▶ <a href="https://domainlord-tf.github.io/quantum-cyber-security/">Try it in your browser</a></b> — no install, nothing uploaded.</p>
 
 <p align="center">
   <a href="docs/screenshots/hero.png"><img src="docs/screenshots/hero.png" alt="Quantum Cyber Security readiness dashboard with sample data loaded" width="100%"></a>
@@ -91,6 +94,23 @@ Serve `client/dist/` with any static file server (for example
 in a browser. A prebuilt copy of `client/dist/` is included in the repo, so
 you can also just serve that folder as-is. `bun run typecheck` verifies the
 TypeScript.
+
+## 🌍 Live demo
+
+Every push to `main` is built, checked in a real browser, and, if all checks
+pass, published to GitHub Pages at
+<https://domainlord-tf.github.io/quantum-cyber-security/>. The demo is the same static
+page as the build: everything still runs in your browser, and your inventory
+stays in that browser's storage.
+
+To run the same browser checks yourself:
+
+```sh
+bun install
+bun run build
+bun tests/serve.mjs 8765 &
+node tests/browser-test.mjs
+```
 
 ## 💾 Where your data lives
 

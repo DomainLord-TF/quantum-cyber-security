@@ -1,1 +1,26 @@
-{"dependencies":{"lucide-react":"0.469.0","react":"19.2.5","react-dom":"19.2.5","recharts":"2.15.3"},"description":"Quantum Cyber Security — a quantum-safe cryptography migration planner: cryptographic asset inventory with computed quantum risk (Shor/Grover model), a five-phase migration roadmap with persistent checklist, a Qiskit algorithms lab, Mosca's inequality calculator, live reports, and CSV / CBOM / markdown exports. Runs entirely in the browser; inventory and checklist persist in localStorage.","devDependencies":{"@types/react":"19.2.14","@types/react-dom":"19.2.3","bun-plugin-tailwind":"0.0.15","tailwindcss":"4.1.13","tailwindcss-safe-area":"1.3.0","typescript":"5.6.3"},"license":"MIT","name":"quantum-cyber-security","scripts":{"build":"bun ./client/build.mjs","typecheck":"bun x tsc --noEmit -p client/tsconfig.json"},"type":"module","version":"1.0.0"}
+{
+  "dependencies": {
+    "lucide-react": "0.469.0",
+    "react": "19.2.5",
+    "react-dom": "19.2.5",
+    "recharts": "2.15.3"
+  },
+  "description": "Quantum Cyber Security — a quantum-safe cryptography migration planner: cryptographic asset inventory with computed quantum risk (Shor/Grover model), a five-phase migration roadmap with persistent checklist, a Qiskit algorithms lab, Mosca's inequality calculator, live reports, and CSV / CBOM / markdown exports. Runs entirely in the browser; inventory and checklist persist in localStorage.",
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "bun-plugin-tailwind": "0.0.15",
+    "playwright-core": "1.66.1",
+    "tailwindcss": "4.1.13",
+    "tailwindcss-safe-area": "1.3.0",
+    "typescript": "5.6.3"
+  },
+  "license": "MIT",
+  "name": "quantum-cyber-security",
+  "scripts": {
+    "build": "bun ./client/build.mjs",
+    "typecheck": "bun x tsc --noEmit -p client/tsconfig.json"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
