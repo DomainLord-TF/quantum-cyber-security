@@ -17,6 +17,7 @@ repository; their licence texts ship inside each package.
 | @types/react (dev) | 19.2.14 | MIT |
 | @types/react-dom (dev) | 19.2.3 | MIT |
 | typescript (dev) | 5.6.3 | Apache-2.0 |
+| playwright-core (dev, browser checks) | 1.66.1 | Apache-2.0 |
 
 ## Fonts
 
@@ -27,5 +28,6 @@ page falls back to system fonts and everything still works.
 
 ## Artwork
 
-The three WebP illustrations in `client/src/assets/` are original generated artwork created for this project and are
-covered by this repository's MIT licence.
+Every illustration is inline SVG line art written in `client/src/App.tsx`,
+plus icons from lucide-react. There are no image files; the SVG is covered by
+this repository's MIT licence.

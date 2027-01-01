@@ -23,9 +23,18 @@ const inv = pg.locator('#inventory');
 const countText = async()=> (await inv.locator('p').filter({hasText:/^Showing/}).first().textContent().catch(()=>''));
 rec('load','empty state shown', await inv.getByText('No assets yet').isVisible());
 rec('load','export buttons disabled when empty', await pg.locator('#overview').getByRole('button',{name:'Export CSV'}).isDisabled());
+rec('images','no photo or raster images anywhere on the page', await pg.locator('img').count() === 0, String(await pg.locator('img').count()));
+const quick = pg.getByRole('list',{name:'Quick-start assets'});
+rec('quick-start','six quick-start tiles on the empty inventory', await quick.getByRole('button').count() === 6);
+await quick.getByRole('button',{name:/VPN gateway/}).click(); await pg.waitForTimeout(200);
+rec('quick-start','tapping a tile fills the form', await pg.inputValue('#f-name') === 'VPN gateway' && await pg.inputValue('#f-alg') === 'RSA' && await pg.inputValue('#f-key') === '2048-bit');
+rec('quick-start','tapping a tile saves nothing', await inv.getByText('No assets yet').isVisible());
+for (const id of ['#f-name','#f-system','#f-key']) await pg.fill(id, '');
+rec('crossing','migration flow shows empty state', await pg.locator('svg[aria-label^="Migration flow"]').count() === 1);
 // sample data
 await pg.locator('#overview').getByRole('button',{name:'Load sample inventory'}).click(); await pg.waitForTimeout(300);
 let ct = await countText(); rec('sample','10 sample assets loaded', /of 10 assets/.test(ct), ct);
+rec('crossing','migration flow counts the sample inventory', await pg.locator('svg[aria-label="Migration: 6 to do, 2 in progress, 2 quantum-safe"]').count() === 1, await pg.locator('svg[aria-label^="Migration"]').first().getAttribute('aria-label'));
 await pg.locator('select[aria-label="Rows per page"]').selectOption('50'); await pg.waitForTimeout(200);
 const rows = await inv.locator('ul > li').count(); rec('sample','50 rows/page shows all 10', rows===10, String(rows));
 const statText = await pg.locator('section[aria-label="Migration readiness"]').innerText();

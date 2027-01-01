@@ -1,10 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { Area, AreaChart, Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { store, type Asset, type PlannerState, type Status } from "./store";
-import { Atom, BarChart3, Bell, Check, ChevronDown, ChevronRight, Database, Download, FileText, KeyRound, LayoutGrid, LifeBuoy, List, Lock, Map as MapIcon, Plus, Radar, RefreshCw, Search, Settings, Shield, ShieldAlert, SlidersHorizontal, Sparkles, Waves } from "lucide-react";
-import heroImg from "./assets/quantum-shield.webp";
-import bb84Img from "./assets/bb84-entanglement.webp";
-import bridgeImg from "./assets/migration-bridge.webp";
+import { Atom, BadgeCheck, BarChart3, Bell, Check, ChevronDown, ChevronRight, Database, DatabaseBackup, Download, FileSignature, FileText, Globe, KeyRound, LayoutGrid, LifeBuoy, List, Lock, Map as MapIcon, Network, Plus, Radar, RefreshCw, Search, Settings, Shield, ShieldAlert, SlidersHorizontal, Sparkles, SquareTerminal, Waves } from "lucide-react";
 
 type State = PlannerState;
 
@@ -313,6 +310,17 @@ type FormState = {
   notes: string;
 };
 
+// Where most estates keep the cryptography a quantum computer breaks first.
+// Tapping one fills the add-asset form; nothing is saved until "Add asset".
+const QUICK_START: { label: string; hint: string; icon: typeof Globe; fill: Pick<FormState, "name" | "system" | "algorithm" | "keySize" | "purpose"> }[] = [
+  { label: "Public TLS", hint: "ECDH · X25519", icon: Globe, fill: { name: "Public website TLS", system: "Web / CDN", algorithm: "ECDH", keySize: "X25519 / P-256", purpose: "key_exchange" } },
+  { label: "VPN gateway", hint: "RSA-2048", icon: Network, fill: { name: "VPN gateway", system: "Edge firewall", algorithm: "RSA", keySize: "2048-bit", purpose: "key_exchange" } },
+  { label: "SSH access", hint: "RSA · Ed25519", icon: SquareTerminal, fill: { name: "SSH access", system: "Bastion / servers", algorithm: "RSA", keySize: "2048-bit", purpose: "key_exchange" } },
+  { label: "Code signing", hint: "ECDSA P-256", icon: FileSignature, fill: { name: "Code signing key", system: "CI signing server / HSM", algorithm: "ECDSA", keySize: "P-256", purpose: "signature" } },
+  { label: "Root CA", hint: "RSA-4096", icon: BadgeCheck, fill: { name: "Internal root CA", system: "Offline root CA", algorithm: "RSA", keySize: "4096-bit", purpose: "signature" } },
+  { label: "Backups", hint: "AES-128 / 256", icon: DatabaseBackup, fill: { name: "Backup encryption", system: "Backup storage", algorithm: "AES-256", keySize: "256-bit", purpose: "symmetric_encryption" } },
+];
+
 const EMPTY_FORM: FormState = {
   name: "",
   system: "",
@@ -525,6 +533,11 @@ export function App() {
   const shownItems = shownPhase.items.filter(it => checkFilter === "all" ? true : checkFilter === "done" ? doneSet.has(it.key) : !doneSet.has(it.key));
   const labFiltered = LAB.filter(a => (labCat === "All" || a.cat === labCat) && (!labSearch.trim() || `${a.name} ${a.sub}`.toLowerCase().includes(labSearch.toLowerCase())));
   const nextSteps = exposed.slice(0, 3);
+  const crossing = (() => {
+    const safe = assets.filter(a => a.status === "migrated" || a.risk === "low").length;
+    const moving = assets.filter(a => a.status === "in_progress" && a.risk !== "low").length;
+    return { safe, moving, todo: assets.length - safe - moving };
+  })();
   const riskCounts = (["critical", "high", "moderate", "low", "unknown"] as const).map(r => ({ risk: r, count: assets.filter(a => a.risk === r).length }));
   const statusCounts = Object.keys(STATUS_LABEL).map(s => ({ status: s, label: STATUS_LABEL[s] ?? s, count: assets.filter(a => a.status === s).length }));
   const hndlAssets = assets.filter(a => a.status !== "migrated" && a.retentionYears != null && a.retentionYears >= 10 && (a.risk === "critical" || a.risk === "high"));
@@ -731,7 +744,20 @@ export function App() {
               {state.error && <p role="alert" className="px-4 py-6 text-sm text-red-300">Couldn't load the inventory. Pull to retry shortly.</p>}
               {data && assets.length === 0 && (
                 <div className="px-4 py-8 text-center">
-                  <img src={heroImg} alt="A shield and padlock woven from a golden lattice of light on black" className="mx-auto h-28 w-full max-w-md rounded-lg object-cover" />
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">Start with these — tap one to fill the form</p>
+                  <ul aria-label="Quick-start assets" className="mx-auto mt-3 grid max-w-2xl grid-cols-2 gap-2 sm:grid-cols-3">
+                    {QUICK_START.map(q => {
+                      const Icon = q.icon;
+                      return (
+                        <li key={q.label}>
+                          <button type="button" onClick={() => { setEditingId(null); setFormError(""); setForm({ ...EMPTY_FORM, ...q.fill }); const el = document.getElementById("f-name"); el?.scrollIntoView({ block: "center", behavior: "smooth" }); el?.focus({ preventScroll: true }); }} className="flex w-full items-center gap-2.5 rounded-lg border border-[var(--border)] bg-[#0a0a0c] px-3 py-2.5 text-left hover:border-amber-400/50">
+                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-amber-400/30 bg-amber-500/10 text-[var(--accent)]"><Icon className="h-4 w-4" strokeWidth={1.6} /></span>
+                            <span className="min-w-0"><span className="block truncate text-sm font-medium">{q.label}</span><span className="block truncate font-mono text-[11px] text-[var(--dim)]">{q.hint}</span></span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
                   <p className="mx-auto mt-3 max-w-lg text-sm text-[var(--dim)]">No assets yet. Load the sample inventory to see the table working, or add the obvious ones first: main TLS endpoints, VPNs, SSH access, code-signing keys, and anything encrypting data that must stay secret a decade or more.</p>
                 </div>
               )}
@@ -968,12 +994,12 @@ export function App() {
                 )}
                 <div className="mt-3 grid grid-cols-2 gap-2 text-center">
                   <figure className="overflow-hidden rounded-lg border border-[var(--border)]">
-                    <img src={bb84Img} alt="Two photon spheres, gold and crimson, linked by an entanglement thread above a fibre channel" className="h-16 w-full object-cover" />
+                    <QberMini />
                     <figcaption className="bg-[var(--surface-2)]/60 px-2 py-1 text-[10px] text-[var(--dim)]">BB84 — eavesdropping leaves a trace</figcaption>
                   </figure>
                   <figure className="overflow-hidden rounded-lg border border-[var(--border)]">
-                    <img src={bridgeImg} alt="A bridge of golden light crossing from rusted classical padlocks to lattice keys of light" className="h-16 w-full object-cover" />
-                    <figcaption className="bg-[var(--surface-2)]/60 px-2 py-1 text-[10px] text-[var(--dim)]">The crossing to lattice keys</figcaption>
+                    <CrossingMini todo={crossing.todo} moving={crossing.moving} safe={crossing.safe} />
+                    <figcaption className="bg-[var(--surface-2)]/60 px-2 py-1 text-[10px] text-[var(--dim)]">{assets.length ? `${crossing.safe} of ${assets.length} quantum-safe` : "The crossing to quantum-safe"}</figcaption>
                   </figure>
                 </div>
               </div>
@@ -1438,6 +1464,53 @@ function Gauge({ pct }: { pct: number }) {
       </svg>
       <span className="absolute inset-0 flex items-center justify-center text-sm font-bold text-[var(--accent)]">{pct}%</span>
     </div>
+  );
+}
+
+// Textbook BB84 error rates: ~1% on a clean link, ~25% under intercept-resend.
+// Above ~11% QBER the key is thrown away.
+function QberMini() {
+  return (
+    <svg viewBox="0 0 160 64" className="h-16 w-full bg-[#0a0a0c]" role="img" aria-label="BB84 error rate: about 1% with no eavesdropper, about 25% with an intercept-resend eavesdropper, above the 11% abort line">
+      <line x1="30" y1="54" x2="152" y2="54" stroke="#3a382f" />
+      <line x1="30" y1="37" x2="152" y2="37" stroke="#a3a099" strokeDasharray="3 3" />
+      <text x="74" y="34" fill="#a3a099" fontSize="7">abort 11%</text>
+      <rect x="44" y="52.5" width="26" height="1.5" fill="#8a6d1c" />
+      <rect x="114" y="15" width="26" height="39" rx="2" fill="rgba(217,169,44,0.18)" stroke="#d9a92c" strokeWidth="1.2" />
+      <text x="57" y="48" fill="#e8cf7a" fontSize="8" textAnchor="middle">1%</text>
+      <text x="127" y="11" fill="#e8cf7a" fontSize="8" textAnchor="middle">25%</text>
+      <text x="57" y="62" fill="#a3a099" fontSize="7" textAnchor="middle">clean</text>
+      <text x="127" y="62" fill="#a3a099" fontSize="7" textAnchor="middle">Eve</text>
+      <text x="4" y="10" fill="#a3a099" fontSize="7" fontStyle="italic">QBER</text>
+    </svg>
+  );
+}
+
+// Live from the inventory: still to do → in progress → quantum-safe.
+function CrossingMini({ todo, moving, safe }: { todo: number; moving: number; safe: number }) {
+  const total = todo + moving + safe;
+  const w = 136;
+  const seg = (n: number) => (total ? (n / total) * w : 0);
+  const stages: [string, number, number][] = [["To do", todo, 26], ["Moving", moving, 80], ["Safe", safe, 134]];
+  return (
+    <svg viewBox="0 0 160 64" className="h-16 w-full bg-[#0a0a0c]" role="img" aria-label={total ? `Migration: ${todo} to do, ${moving} in progress, ${safe} quantum-safe` : "Migration flow: add assets to see it fill in"}>
+      <line x1="26" y1="22" x2="134" y2="22" stroke="#3a382f" />
+      <path d="M26,22 L128,22" fill="none" stroke="#8a6d1c" strokeDasharray="2 4" />
+      <path d="M126,18.5 L133,22 L126,25.5" fill="none" stroke="#d9a92c" strokeWidth="1.1" />
+      {stages.map(([label, n, x], i) => (
+        <g key={label}>
+          <circle cx={x} cy="22" r="9" fill={i === 2 && n > 0 ? "#d9a92c" : "#141416"} stroke={i === 0 ? "#8a6d1c" : "#d9a92c"} strokeWidth="1.3" />
+          <text x={x} y="25" fill={i === 2 && n > 0 ? "#141416" : "#f5f1e6"} fontSize="8" textAnchor="middle">{total ? n : "–"}</text>
+          <text x={x} y="42" fill="#a3a099" fontSize="7" textAnchor="middle">{label}</text>
+        </g>
+      ))}
+      <rect x="12" y="50" width={w} height="5" rx="2.5" fill="#1c1b19" />
+      {total > 0 && <>
+        <rect x="12" y="50" width={seg(todo)} height="5" fill="#5c564a" />
+        <rect x={12 + seg(todo)} y="50" width={seg(moving)} height="5" fill="#8a6d1c" />
+        <rect x={12 + seg(todo) + seg(moving)} y="50" width={seg(safe)} height="5" fill="#d9a92c" />
+      </>}
+    </svg>
   );
 }
 
